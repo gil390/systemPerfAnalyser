@@ -24,6 +24,15 @@ def build_report(
         status = "OK" if info["load_percent"] <= 100 else "SATURATED"
 
         lines.append(f"- {link_name}")
+        lines.append(f"    flow: {info['flow_name']}")
+        lines.append(f"    payload: {info['payload_bytes']} bytes")
+        lines.append(f"    mtu: {info['mtu_bytes']} bytes")
+        lines.append(f"    packets: {info['packets']}")
+        lines.append(f"    overhead/frame: {info['overhead_bytes_per_frame']} bytes")
+        lines.append(f"    overhead total: {info['overhead_total_bytes']} bytes")
+        lines.append(f"    total on link: {info['total_bytes_on_link']} bytes")
+        lines.append(f"    useful: {info['useful_mbps']:.3f} Mbps")
+        lines.append(f"    overhead: {info['overhead_mbps']:.3f} Mbps")
         lines.append(f"    used: {info['used_mbps']:.3f} Mbps")
         lines.append(f"    capacity: {info['capacity_mbps']:.3f} Mbps")
         lines.append(f"    load: {info['load_percent']:.3f} % -> {status}")
