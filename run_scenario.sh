@@ -2,29 +2,24 @@
 set -e
 
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
-
 cd "$ROOT_DIR"
 
-echo "=== Vérification du venv ==="
-
 if [ ! -d "venv" ]; then
-    echo "Création du venv..."
+    echo "=== Création du venv ==="
     python -m venv venv
 fi
 
-echo "=== Activation du venv ==="
-
 source venv/bin/activate
 
-echo "=== Installation des dépendances principales ==="
+if ! python -c "import yaml" >/dev/null 2>&1; then
+    echo "=== Installation de PyYAML ==="
+    pip install pyyaml
+fi
 
-pip install --upgrade pip
-
-pip install pyyaml
-
-echo "=== Installation de drawio_arch_bridge ==="
-
-pip install -e ./drawio_arch_bridge
+if ! python -c "import drawio_arch_bridge" >/dev/null 2>&1; then
+    echo "=== Installation de drawio_arch_bridge ==="
+    pip install -e ./drawio_arch_bridge
+fi
 
 echo "=== Lancement du scénario ==="
 
