@@ -17,6 +17,17 @@ except ImportError:  # pragma: no cover
 
 from .models import DrawioArchitecture, DrawioComponent, DrawioGeometry, DrawioLink, DrawioNote
 
+def drawio_value_to_text(value: str) -> str:
+    if not value:
+        return ""
+
+    value = value.replace("<br>", "\n")
+    value = value.replace("<br/>", "\n")
+    value = value.replace("<br />", "\n")
+
+    value = re.sub(r"<[^>]+>", "", value)
+
+    return html.unescape(value).strip()
 
 class DrawioArchitectureBridge:
     """
@@ -156,8 +167,8 @@ class DrawioArchitectureBridge:
         self._ensure_loaded()
         note_name = f"Note {link_name}"
         for cell in self._cells_by_id().values():
-            if self._is_note(cell) and self._cell_value(cell) == note_name:
-                cell.set("value", self._escape_value(note_text))
+            if self._is_note(cell) and self._note_title(cell) == note_name:
+                cell.set("value", self._escape_value(f"{note_name}\n{note_text}"))
                 return cell.attrib["id"]
 
         link = self._find_edge_by_name(link_name)
