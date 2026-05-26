@@ -7,6 +7,11 @@ from simulator_core.link_analyzer import analyze_link_load
 from simulator_core.scenario_loader import load_scenario
 from simulator_core.simulation_report import build_report
 
+from simulator_core.scenario_validator import (
+    validate_scenario,
+    has_errors,
+    format_issues,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -17,6 +22,15 @@ bridge = DrawioArchitectureBridge(architecture_file).load()
 architecture = bridge.extract_architecture()
 
 scenario = load_scenario(scenario_file)
+
+issues = validate_scenario(architecture, scenario)
+
+if issues:
+    print(format_issues(issues))
+    print()
+
+if has_errors(issues):
+    raise SystemExit("Simulation arrêtée : scénario invalide.")
 
 cpu_results = analyze_cpu_load(scenario)
 
