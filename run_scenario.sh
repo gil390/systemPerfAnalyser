@@ -1,0 +1,32 @@
+#!/bin/bash
+set -e
+
+ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+cd "$ROOT_DIR"
+
+echo "=== Vérification du venv ==="
+
+if [ ! -d "venv" ]; then
+    echo "Création du venv..."
+    python -m venv venv
+fi
+
+echo "=== Activation du venv ==="
+
+source venv/bin/activate
+
+echo "=== Installation des dépendances principales ==="
+
+pip install --upgrade pip
+
+pip install pyyaml
+
+echo "=== Installation de drawio_arch_bridge ==="
+
+pip install -e ./drawio_arch_bridge
+
+echo "=== Lancement du scénario ==="
+
+PYTHONPATH="$ROOT_DIR:$ROOT_DIR/drawio_arch_bridge" \
+python examples/example_run_scenario.py
