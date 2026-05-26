@@ -12,3 +12,10 @@ flows:
     link: LienL
     payload_kib: 3
     period_ms: 1
+
+  - name: FlowB
+    source: EqptB
+    destination: EqptA
+    link: LienL
+    payload_kib: 9
+    period_ms: 1
