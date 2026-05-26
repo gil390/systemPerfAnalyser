@@ -17,5 +17,5 @@ flows:
     source: EqptB
     destination: EqptA
     link: LienL
-    payload_kib: 9
+    payload_kib: 200
     period_ms: 1
