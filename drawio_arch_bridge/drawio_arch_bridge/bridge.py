@@ -249,10 +249,18 @@ class DrawioArchitectureBridge:
     @staticmethod
     def _cell_value(cell: ET.Element) -> str:
         value = html.unescape(cell.attrib.get("value", ""))
-        value = re.sub(r"<br\s*/?>", "\n", value)
-        value = re.sub(r"<[^>]+>", "", value)
-        return value.strip()
 
+        # draw.io peut représenter les retours ligne avec des <br>,
+        # mais aussi avec des blocs <div>...</div><div>...</div>
+        value = re.sub(r"</div>\s*<div[^>]*>", "\n", value)
+        value = re.sub(r"</p>\s*<p[^>]*>", "\n", value)
+
+        value = re.sub(r"<br\s*/?>", "\n", value)
+
+        # Nettoyage des balises restantes
+        value = re.sub(r"<[^>]+>", "", value)
+
+        return value.strip()
     def _edge_label(self, edge_cell: ET.Element) -> str:
         value = self._cell_value(edge_cell)
         if value:
