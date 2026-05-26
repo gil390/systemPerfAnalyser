@@ -27,11 +27,9 @@ def analyze_link_load(
         speed_mbps = float(link.properties.get("speed_mbps", 0))
         mtu_bytes = int(link.properties.get("mtu_bytes", 1500))
 
-        overhead = link.properties.get("overhead", {})
-        overhead_bytes_per_frame = 0
-
-        if isinstance(overhead, dict):
-            overhead_bytes_per_frame = int(overhead.get("bytes_per_frame", 0))
+        overhead_bytes_per_frame = int(
+            link.properties.get("overhead", 0)
+        )
 
         payload_bytes = flow.payload_kib * 1024
         packets = math.ceil(payload_bytes / mtu_bytes)
