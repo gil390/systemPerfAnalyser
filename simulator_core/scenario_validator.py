@@ -12,6 +12,15 @@ class ValidationIssue:
     message: str
 
 
+def _get_transfer_model(link_properties: dict) -> dict:
+    transfer_model = link_properties.get("transfer_model", {})
+
+    if not isinstance(transfer_model, dict):
+        transfer_model = {}
+
+    return transfer_model
+
+
 def validate_scenario(
     architecture: DrawioArchitecture,
     scenario: Scenario,
@@ -81,22 +90,85 @@ def validate_scenario(
                     f"link '{flow.link}' has no speed_mbps property",
                 )
             )
+        else:
+            try:
+                speed_mbps = float(link.properties["speed_mbps"])
+                if speed_mbps <= 0:
+                    issues.append(
+                        ValidationIssue(
+                            "ERROR",
+                            f"link '{flow.link}' has invalid speed_mbps={link.properties['speed_mbps']}",
+                        )
+                    )
+            except (TypeError, ValueError):
+                issues.append(
+                    ValidationIssue(
+                        "ERROR",
+                        f"link '{flow.link}' has non numeric speed_mbps={link.properties['speed_mbps']}",
+                    )
+                )
 
-        if "mtu_bytes" not in link.properties:
+        transfer_model = _get_transfer_model(link.properties)
+
+        if "transfer_model" not in link.properties:
             issues.append(
                 ValidationIssue(
                     "WARNING",
-                    f"link '{flow.link}' has no mtu_bytes property",
+                    f"link '{flow.link}' has no transfer_model property; default generic model will be used",
                 )
             )
 
-        if "overhead" not in link.properties:
+        if "max_payload_per_unit_bytes" not in transfer_model:
             issues.append(
                 ValidationIssue(
                     "WARNING",
-                    f"link '{flow.link}' has no protocol overhead property",
+                    f"link '{flow.link}' has no transfer_model.max_payload_per_unit_bytes property; default value will be used",
                 )
             )
+        else:
+            try:
+                max_payload = int(transfer_model["max_payload_per_unit_bytes"])
+                if max_payload <= 0:
+                    issues.append(
+                        ValidationIssue(
+                            "ERROR",
+                            f"link '{flow.link}' has invalid transfer_model.max_payload_per_unit_bytes={max_payload}",
+                        )
+                    )
+            except (TypeError, ValueError):
+                issues.append(
+                    ValidationIssue(
+                        "ERROR",
+                        f"link '{flow.link}' has non numeric transfer_model.max_payload_per_unit_bytes="
+                        f"{transfer_model['max_payload_per_unit_bytes']}",
+                    )
+                )
+
+        if "overhead_per_unit_bytes" not in transfer_model:
+            issues.append(
+                ValidationIssue(
+                    "WARNING",
+                    f"link '{flow.link}' has no transfer_model.overhead_per_unit_bytes property; default value will be used",
+                )
+            )
+        else:
+            try:
+                overhead = int(transfer_model["overhead_per_unit_bytes"])
+                if overhead < 0:
+                    issues.append(
+                        ValidationIssue(
+                            "ERROR",
+                            f"link '{flow.link}' has invalid transfer_model.overhead_per_unit_bytes={overhead}",
+                        )
+                    )
+            except (TypeError, ValueError):
+                issues.append(
+                    ValidationIssue(
+                        "ERROR",
+                        f"link '{flow.link}' has non numeric transfer_model.overhead_per_unit_bytes="
+                        f"{transfer_model['overhead_per_unit_bytes']}",
+                    )
+                )
 
         link_endpoints = {link.source_name, link.target_name}
         flow_endpoints = {flow.source, flow.destination}

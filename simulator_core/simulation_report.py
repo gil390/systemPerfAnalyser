@@ -29,7 +29,9 @@ def build_report(
         lines.append(f"    total overhead: {info['total_overhead_mbps']:.3f} Mbps")
         lines.append(f"    total used: {info['total_used_mbps']:.3f} Mbps")
         lines.append(f"    total load: {info['load_percent']:.3f} % -> {status}")
-        lines.append(f"    total packets/period: {info['total_packets_per_period']}")
+        lines.append(f"    total units/period: {info['total_units_per_period']}")
+        lines.append(f"    total overhead bytes/period: {info['total_overhead_bytes_per_period']}")
+        lines.append(f"    total bytes on link/period: {info['total_bytes_on_link_per_period']}")
 
         lines.append("    flows:")
 
@@ -38,11 +40,13 @@ def build_report(
             lines.append(f"          path: {flow['source']} -> {flow['destination']}")
             lines.append(f"          payload: {flow['payload_bytes']} bytes")
             lines.append(f"          period: {flow['period_ms']} ms")
-            lines.append(f"          mtu: {flow['mtu_bytes']} bytes")
-            lines.append(f"          packets/period: {flow['packets_per_period']}")
-            lines.append(f"          overhead/frame: {flow['overhead_bytes_per_frame']} bytes")
+            lines.append(f"          max payload/unit: {flow['max_payload_per_unit_bytes']} bytes")
+            lines.append(f"          overhead/unit: {flow['overhead_per_unit_bytes']} bytes")
+            lines.append(f"          units/period: {flow['units_per_period']}")
+            lines.append(f"          overhead bytes/period: {flow['overhead_total_bytes_per_period']} bytes")
+            lines.append(f"          total bytes on link/period: {flow['total_bytes_on_link_per_period']} bytes")
             lines.append(f"          useful: {flow['useful_mbps']:.3f} Mbps")
             lines.append(f"          overhead: {flow['overhead_mbps']:.3f} Mbps")
             lines.append(f"          used: {flow['used_mbps']:.3f} Mbps")
-    return "\n".join(lines)
 
+    return "\n".join(lines)
