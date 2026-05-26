@@ -15,6 +15,7 @@ Brique Python indépendante pour lire, analyser, modifier et réécrire un fichi
 ```bash
 python -m venv .venv
 source .venv/bin/activate
+pip install -e .
 pip install -r requirements.txt
 ```
 
