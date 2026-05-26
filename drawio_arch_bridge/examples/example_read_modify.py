@@ -3,8 +3,8 @@ from pathlib import Path
 from drawio_arch_bridge import DrawioArchitectureBridge
 
 
-input_file = Path("../test_convention_notes.drawio")
-output_file = Path("../test_convention_notes_modifie.drawio")
+input_file = Path("test_convention_notes.drawio")
+output_file = Path("test_convention_notes_modifie.drawio")
 
 bridge = DrawioArchitectureBridge(input_file).load()
 arch = bridge.extract_architecture()

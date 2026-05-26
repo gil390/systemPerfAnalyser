@@ -1,0 +1,10 @@
+# pyproject.toml
+[project]
+name = "drawio-arch-bridge"
+version = "0.1.0"
+description = "Bridge for reading and modifying draw.io architecture files"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["drawio_arch_bridge*"]
