@@ -1,0 +1,14 @@
+name: scenario_001
+
+applications:
+  - name: AppA
+    equipment: EqptA
+    cpu_load_percent: 20
+
+flows:
+  - name: FlowA
+    source: EqptA
+    destination: EqptB
+    link: LienL
+    payload_kib: 3
+    period_ms: 1
