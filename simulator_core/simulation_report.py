@@ -24,18 +24,25 @@ def build_report(
         status = "OK" if info["load_percent"] <= 100 else "SATURATED"
 
         lines.append(f"- {link_name}")
-        lines.append(f"    flow: {info['flow_name']}")
-        lines.append(f"    payload: {info['payload_bytes']} bytes")
-        lines.append(f"    mtu: {info['mtu_bytes']} bytes")
-        lines.append(f"    packets: {info['packets']}")
-        lines.append(f"    overhead/frame: {info['overhead_bytes_per_frame']} bytes")
-        lines.append(f"    overhead total: {info['overhead_total_bytes']} bytes")
-        lines.append(f"    total on link: {info['total_bytes_on_link']} bytes")
-        lines.append(f"    useful: {info['useful_mbps']:.3f} Mbps")
-        lines.append(f"    overhead: {info['overhead_mbps']:.3f} Mbps")
-        lines.append(f"    used: {info['used_mbps']:.3f} Mbps")
         lines.append(f"    capacity: {info['capacity_mbps']:.3f} Mbps")
-        lines.append(f"    load: {info['load_percent']:.3f} % -> {status}")
+        lines.append(f"    total useful: {info['total_useful_mbps']:.3f} Mbps")
+        lines.append(f"    total overhead: {info['total_overhead_mbps']:.3f} Mbps")
+        lines.append(f"    total used: {info['total_used_mbps']:.3f} Mbps")
+        lines.append(f"    total load: {info['load_percent']:.3f} % -> {status}")
+        lines.append(f"    total packets/period: {info['total_packets_per_period']}")
 
+        lines.append("    flows:")
+
+        for flow in info["flows"]:
+            lines.append(f"      - {flow['flow_name']}")
+            lines.append(f"          path: {flow['source']} -> {flow['destination']}")
+            lines.append(f"          payload: {flow['payload_bytes']} bytes")
+            lines.append(f"          period: {flow['period_ms']} ms")
+            lines.append(f"          mtu: {flow['mtu_bytes']} bytes")
+            lines.append(f"          packets/period: {flow['packets_per_period']}")
+            lines.append(f"          overhead/frame: {flow['overhead_bytes_per_frame']} bytes")
+            lines.append(f"          useful: {flow['useful_mbps']:.3f} Mbps")
+            lines.append(f"          overhead: {flow['overhead_mbps']:.3f} Mbps")
+            lines.append(f"          used: {flow['used_mbps']:.3f} Mbps")
     return "\n".join(lines)
 
