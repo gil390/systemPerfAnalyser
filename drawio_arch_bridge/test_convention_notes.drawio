@@ -1,0 +1,42 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.1 Chrome/142.0.7444.265 Electron/39.8.9 Safari/537.36" version="29.6.1">
+  <diagram name="Page-1" id="5FXD4m3bN5_L_G_LZgBx">
+    <mxGraphModel dx="815" dy="561" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="rE6D90TeJ2saaSgXha5w-3" edge="1" parent="1" source="rE6D90TeJ2saaSgXha5w-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=default;labelBackgroundColor=none;" target="rE6D90TeJ2saaSgXha5w-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rE6D90TeJ2saaSgXha5w-4" connectable="0" parent="rE6D90TeJ2saaSgXha5w-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#FFFFFF;" value="&lt;span style=&quot;font-size: 12px; text-align: left; text-wrap-mode: wrap;&quot;&gt;LienL&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.025" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rE6D90TeJ2saaSgXha5w-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="EqptA" vertex="1">
+          <mxGeometry height="60" width="120" x="90" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="rE6D90TeJ2saaSgXha5w-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="EqptB" vertex="1">
+          <mxGeometry height="60" width="120" x="450" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="note_eqpta" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;align=left;spacingLeft=8;spacingRight=8;spacingTop=8;" value="&lt;div style=&quot;text-align:left&quot;&gt;Note EqptA&lt;br&gt;type: cpu&lt;br&gt;frequency_mhz: 400&lt;br&gt;cores: 1&lt;br&gt;load_limit_percent: 80&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="190" x="70" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="note_eqptb" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;align=left;spacingLeft=8;spacingRight=8;spacingTop=8;" value="&lt;div style=&quot;text-align:left&quot;&gt;Note EqptB&lt;br&gt;type: equipment&lt;br&gt;role: receiver&lt;br&gt;memory_kb: 512&lt;/div&gt;" vertex="1">
+          <mxGeometry height="110" width="190" x="430" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="note_lienl" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;align=left;spacingLeft=8;spacingRight=8;spacingTop=8;" value="&lt;div style=&quot;text-align:left&quot;&gt;Note LienL&lt;br&gt;type: ethernet&lt;br&gt;speed_mbps: 100&lt;br&gt;latency_us: 50&lt;br&gt;jitter_us: 10&lt;/div&gt;" vertex="1">
+          <mxGeometry height="130" width="210" x="250" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_note_eqpta" edge="1" parent="1" source="note_eqpta" style="endArrow=none;html=1;rounded=0;dashed=1;strokeColor=#666666;" target="rE6D90TeJ2saaSgXha5w-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_note_eqptb" edge="1" parent="1" source="note_eqptb" style="endArrow=none;html=1;rounded=0;dashed=1;strokeColor=#666666;" target="rE6D90TeJ2saaSgXha5w-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_convention" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacing=8;" value="&lt;div style=&quot;text-align:left&quot;&gt;Convention parser V1:&lt;br&gt;- note reliée à un équipement = paramètres équipement&lt;br&gt;- note nommée &amp;quot;Note &amp;lt;nom_lien&amp;gt;&amp;quot; = paramètres du lien&lt;br&gt;- ici: Note LienL décrit le lien LienL&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="470" x="80" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
